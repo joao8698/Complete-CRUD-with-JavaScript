@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD COMPLETO COM JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="header">FORMULÁRIO</h1>
+
+  <div id="formulario">
+    <div class="campo"><h1>Nome: </h1><input type="text" id="nome" placeholder="Digite seu nome..."></div>
+    <div class="campo"><h1>Senha: </h1><input type="text" id="senha" placeholder="Crie uma senha..."></div>
+    <div class="campo"><h1>E-mail: </h1><input type="text" id="email" placeholder="Digite seu email..."></div>
+    <div class="campo"><h1>Telefone: </h1><input type="text" id="telefone" placeholder="Digite seu telefone..."></div>
+  </div>
+
+  <button id="botao-submit" type="button" onclick="adicionar()">Cadastrar</button>
+
+  <!-- Tabela de dados -->
+  <table border="1" style="margin-top:20px; width:100%; text-align:center;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Senha</th>
+        <th>Email</th>
+        <th>Telefone</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="tabela"></tbody>
+  </table>
+
+<script>
+  let dados = []; 
+  let idEdicao = null;
+
+  function renderTabela() {
+    const tabela = document.getElementById("tabela");
+    tabela.innerHTML = "";
+
+    dados.forEach((item, index) => { // Vai precisar do item e do index dele, depois vai adicionar esses valores na table "tabela".
+      tabela.innerHTML += `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${item.nome}</td>
+          <td>${item.senha}</td>
+          <td>${item.email}</td>
+          <td>${item.telefone}</td>
+          <td>
+            <button onclick="editar(${index})">✏️ Editar</button>
+            <button onclick="deletar(${index})">🗑️ Deletar</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  function adicionar() { // Vai adicionar os dados adquiridos em dados.
+    const nome = document.getElementById("nome").value;
+    const senha = document.getElementById("senha").value;
+    const email = document.getElementById("email").value;
+    const telefone = document.getElementById("telefone").value;
+
+    if (!nome || !senha || !email || !telefone) { // Verifica se tem algum campo vazio, se tiver, pede para preencher todos.
+      alert("Preencha todos os campos!");
+      return;
+    }
+
+    if (idEdicao !== null) {
+      dados[idEdicao] = { nome, senha, email, telefone };
+      idEdicao = null;
+    } else { // Se todas as verificacoes acima forem false, ele roda essa que adiciona os dados inseridos no formulario, na tabela.
+      dados.push({ nome, senha, email, telefone });
+    }
+
+    limparFormulario();
+    renderTabela();
+  }
+
+  function editar(index) { // Pega todos os valores e edita eles na tabela, jogando todos os dados de volta no formulario para poder rodar os codigos anteriores (reutilizacao de codigo).
+    const item = dados[index];
+    document.getElementById("nome").value = item.nome;
+    document.getElementById("senha").value = item.senha;
+    document.getElementById("email").value = item.email;
+    document.getElementById("telefone").value = item.telefone;
+
+    idEdicao = index;
+  }
+
+  function deletar(index) { // Deleta o usuario cadastrado na tabela.
+    if (confirm("Deseja excluir este registro?")) {
+      dados.splice(index, 1);
+      renderTabela();
+    }
+  }
+
+  function limparFormulario() { // Limpa o formulario toda vez que registra um novo usuario.
+    document.getElementById("nome").value = "";
+    document.getElementById("senha").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("telefone").value = "";
+  }
+
+  renderTabela(); // inicializa tabela vazia
+</script>
+</body>
+</html>

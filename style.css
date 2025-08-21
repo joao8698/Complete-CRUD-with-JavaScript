@@ -1,0 +1,68 @@
+* {
+    text-decoration: none;
+}
+
+body {
+    min-height: 100vh;
+    justify-items: center;
+    align-content: center;
+    background-color: aliceblue;
+}
+
+#header {
+    font-size: 50px;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    text-decoration: underline;
+}
+#formulario {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 500px;
+    width: 500px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+}
+
+.campo input {
+    border-radius: 15px;
+    font-size: 20px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    width: 350px;
+}
+
+#botao-submit {
+    font-size: 35px;
+    width: 500px;
+    background: rgb(175, 243, 175);
+    border: 1px solid rgb(201, 226, 142);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#botao-submit:hover {
+    background: rgb(46, 206, 46);
+}
+
+#botao-submit:active {
+    background-color: black;
+}
+
+#table-infos {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding-top: 40px;
+}
+
+#table-infos thead {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+#table-infos thead tr th {
+    padding-right: 180px;
+    font-size: 30px;
+}
